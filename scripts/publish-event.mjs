@@ -73,6 +73,12 @@ function withKeys(value) {
 const { _id, _type, ...fields } = withKeys(doc) // _id et _type sont immuables
 if (coverImage) fields.coverImage = coverImage
 
+// Les logos partenaires sont uploadés dans Studio (partenaires.logos) : un republish du JSON,
+// qui ne les connaît pas, ne doit pas les effacer.
+if (existing?.partenaires?.logos && !fields.partenaires?.logos) {
+  fields.partenaires = { ...fields.partenaires, logos: existing.partenaires.logos }
+}
+
 // Photos : cercle pour les experts, portrait rectangle pour les deux directeurs.
 const PHOTO_FILES = {
   'Dr Victor Stéphane ESSAGA': 'C:/Users/Charles Design/Pictures/GEEE EXPERTS/DR ESSAGA.png',

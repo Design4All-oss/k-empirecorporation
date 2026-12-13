@@ -714,7 +714,8 @@ export default function EvenementSingle() {
                     const first = i < partnerLogos.length;
                     return (
                       <div className="ke-logos__item" key={`${item.nom}-${i}`} aria-hidden={!first}>
-                        <img src={withCdnParams(item.logo, 320)} alt={first ? item.nom : ''} loading="lazy" />
+                        {/* Pas de lazy : les logos hors écran d'une piste animée arriveraient vides. */}
+                        <img src={withCdnParams(item.logo, 320)} alt={first ? item.nom : ''} />
                       </div>
                     );
                   })}

@@ -1301,11 +1301,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Pas d'animation : la même ligne devient défilable à la main (20 logos empilés = 2500 px de haut sur mobile). */
+  .ke-logos {
+    overflow-x: auto;
+  }
+
   .ke-logos__track {
     animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
   }
 
   .ke-logos__item[aria-hidden='true'] {
